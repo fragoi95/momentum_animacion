@@ -12,6 +12,3 @@ El momento lineal de las dos esferas se conserva cuando chocan entre ellas; no s
 
 https://fragoi95.github.io/momentum_animacion
 
-## Publicación
-
-Settings → Pages → Deploy from a branch → main → /(root).
