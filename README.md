@@ -10,7 +10,7 @@ El momento lineal de las dos esferas se conserva cuando chocan entre ellas; no s
 
 ## Uso
 
-Abrir `index.html` directamente con Chrome o Edge, también sin conexión a internet. GitHub Pages: https://fragoi95.github.io/momentum_animacion/ (si está activado).
+https://fragoi95.github.io/momentum_animacion
 
 ## Publicación
 
