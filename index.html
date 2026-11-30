@@ -3,195 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f9fc">
-<meta name="description" content="Laboratorio interactivo sobre cantidad de movimiento y choques unidimensionales entre dos esferas y dos paredes.">
-<title>Momentum y energía cinética | Francisco Goitia</title>
+<meta name="description" content="Simulación didáctica de colisiones elásticas en una dimensión. Modifica masas y velocidades y observa el momento lineal y la energía cinética.">
+<title>Momentum | Simulación interactiva de colisiones</title>
 <style>
-:root{color-scheme:light;--ink:#193247;--muted:#607789;--paper:#f6f8fb;--white:#fff;--line:#dde6ed;--a:#2079b9;--b:#d57e39;--good:#137a66;--shadow:0 10px 30px rgba(42,74,106,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:14px;line-height:1.45}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #91cfe8;outline-offset:2px}a{color:#226f9e;text-decoration:none}a:hover{text-decoration:underline}
-.shell{width:min(1370px,calc(100% - 38px));margin:23px auto 45px}.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 25px;flex-wrap:wrap;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:#71899b;font-weight:800;text-transform:uppercase}.author{font-size:12px;color:#526d81;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.author b{color:var(--ink)}h1{font-size:clamp(25px,3vw,37px);font-weight:780;letter-spacing:-.7px;line-height:1.2;margin:8px 0 5px}.sub{margin:0;color:var(--muted);font-size:14px;max-width:760px}.grid{display:grid;grid-template-columns:305px minmax(0,1fr);gap:16px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.control-card{padding:19px 18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h2{font-size:15px;margin:0;letter-spacing:-.2px}.muted{font-size:12px;color:var(--muted)}.ball-controls{border:1px solid var(--line);border-radius:12px;padding:14px 13px 12px;margin-top:11px;background:#fcfdff}.ball-controls.a{border-left:4px solid var(--a)}.ball-controls.b{border-left:4px solid var(--b)}.ball-title{font-size:13px;font-weight:750;margin-bottom:13px;display:flex;gap:8px;align-items:center}.dot{width:10px;height:10px;display:inline-block;border-radius:50%;background:var(--a)}.dot.b{background:var(--b)}.field{margin:11px 0 0}.field label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px;font-weight:650;color:#466277}.field input[type=number]{background:#fff;color:#193247;border:1px solid #cedfe9;border-radius:8px;padding:6px 6px;width:86px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.field input[type=range]{display:block;margin:9px 0 2px;width:100%;accent-color:var(--a);cursor:pointer}.ball-controls.b input[type=range]{accent-color:var(--b)}.actions{display:flex;gap:8px;margin-top:15px}.btn{border-radius:10px;border:1px solid #d3e0e9;color:#244e69;background:#f7fafc;font-weight:750;padding:11px 10px;flex:1;white-space:nowrap}.btn.primary{background:#2275a7;border-color:#2275a7;color:#fff}.btn:hover{filter:brightness(.975)}.speed-row{display:flex;gap:9px;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:var(--muted)}select{border:1px solid #cddfe9;border-radius:8px;background:#fff;color:var(--ink);padding:7px 9px}.control-foot{margin:12px 0 0;color:#738b9a;font-size:11px}.main-card{overflow:hidden}.main-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 21px 12px;flex-wrap:wrap}.main-head h2{font-size:16px;margin:0 0 3px}.status{font-size:12px;border-radius:99px;padding:7px 10px;border:1px solid #d9e7ed;background:#f3f9fb;color:#486778;white-space:nowrap}.status.impact{background:#e9f6f0;border-color:#b8ddca;color:#176b50}.timebar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:0 22px 4px;font-size:12px;color:#6d8392}.timebar strong{font-variant-numeric:tabular-nums;color:#34556a}.stage-scroll{overflow-x:auto;margin:0 16px 0;border:1px solid #dfe8ee;border-radius:13px;background:linear-gradient(#fff,#f9fbfe)}.stage{width:100%;min-width:620px;display:block;height:auto;touch-action:pan-x}.stage-help{font-size:11px;color:#8b9ca7;margin:6px 20px 0;display:none}.metrics{border-top:1px solid var(--line);padding:17px 21px 22px;margin-top:18px}.metrics h3{margin:0 0 13px;font-size:13px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:#f8fafc;border:1px solid #e2eaf0;border-radius:11px;padding:12px 11px;min-width:0}.metric .caption{font-size:11px;color:#617b8e;margin:0 0 8px}.metric .num{font-size:clamp(16px,1.65vw,22px);font-variant-numeric:tabular-nums;font-weight:780;letter-spacing:-.4px;white-space:nowrap}.metric small{font-size:11px;font-weight:500;letter-spacing:0;color:#6f8594}.metric.a .num{color:var(--a)}.metric.b .num{color:var(--b)}.metric.total .num{color:var(--good)}.formulas{display:flex;gap:8px 24px;flex-wrap:wrap;color:#708897;font-size:12px;margin-top:13px}.formulas strong{color:#395a6d}.note{margin-top:16px;background:#fff;border:1px solid #e0e9ee;border-radius:13px;padding:15px 18px;color:#587182;font-size:12px;line-height:1.6}.note strong{color:#2c5369}.footer{font-size:11px;color:#8aa0ae;margin-top:15px;text-align:center}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:1080px){.grid{grid-template-columns:265px minmax(0,1fr)}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:780px){.grid{grid-template-columns:1fr}.control-card{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.control-card>.section-head{grid-column:1/-1}.actions,.speed-row,.control-foot{grid-column:1/-1}.ball-controls{margin-top:0}.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:610px){.shell{width:calc(100% - 24px);margin:16px auto 36px}.mast{margin-bottom:14px}.author{font-size:11px}.control-card{display:block;padding:14px}.ball-controls{margin-top:10px}.main-head{padding:16px 14px 10px}.stage-scroll{margin:0 10px}.stage-help{display:block}.timebar{padding:0 14px 7px}.metrics{padding:16px 13px 18px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric .num{font-size:20px}.note{font-size:11px}}
+:root {color-scheme:light;--text:#213046;--muted:#697a90;--border:#dce5ef;--bg:#f5f5f5;--blue:#4eaaeb;--blue-soft:#e4f4ff;--gray:#6b7280;--teal:#14857f;--orange:#ca8136;--ink:#172b44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:#2c6bb5;text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1450px;margin:auto;padding:25px 24px 44px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.035em;margin:0 0 3px;line-height:1.2}
+.subtitle{font-size:13px;color:var(--muted);margin:0}
+.author{text-align:right;font-size:12px;color:#51667f;padding-top:5px}.author strong{display:block;color:#273d5c;font-size:13px}
+.layout{display:grid;grid-template-columns:315px minmax(0,1fr);align-items:start;gap:16px}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;box-shadow:0 1px 5px #1c365210}
+.sidebar{padding:18px;position:sticky;top:15px}
+.sidebar h2,.view h2{margin:0;font-size:15px;font-weight:720}
+.formula{font:italic 29px Georgia,serif;text-align:center;padding:12px 0 9px;color:#3c516f}
+.formula small{display:block;font:normal 11px/1.4 system-ui,sans-serif;color:var(--muted);padding-top:2px}
+.section-head{margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:720}
+.dot{width:11px;height:11px;display:inline-block;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.blue{background:var(--blue)}.gray{background:var(--gray)}
+.group{border-top:1px solid #e8edf3;margin-top:12px;padding-top:7px}
+.control{margin-top:11px}
+.control-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px}
+.control label{font-size:12px;font-weight:570;color:#40546c}
+.control output{font-variant-numeric:tabular-nums;font-weight:750;color:#253d59}
+input[type=range]{width:100%;margin:1px 0;accent-color:#4389c4;cursor:pointer}
+.scale{font-size:10px;color:#8896a7;display:flex;justify-content:space-between;margin-top:-3px}
+.sidebar-note{font-size:11px;line-height:1.55;color:var(--muted);margin:9px 0 1px}
+.controls-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+button{border:1px solid #d5e0ec;background:#fff;color:#2c435f;border-radius:9px;font:650 12px system-ui,sans-serif;cursor:pointer;padding:9px 11px;transition:background .1s,box-shadow .1s}
+button:hover{background:#edf4fc}button:focus-visible{outline:3px solid #a6cafa;outline-offset:2px}
+button.primary{background:#356eaf;border-color:#356eaf;color:#fff;flex:1}button.primary:hover{background:#285e9a}
+.preset{font-weight:550;font-size:11px;padding:7px 8px}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.main{display:flex;flex-direction:column;gap:13px;min-width:0}
+.view{padding:17px 19px}
+.view-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.view-sub{margin:3px 0 10px;color:var(--muted);font-size:12px}
+.event-badge{background:#f0f4f8;border:1px solid #dce5ef;border-radius:8px;padding:5px 9px;color:#536782;font-size:11px;white-space:nowrap}
+.stage-wrap{background:#ececec;border:1px solid #e3eaf2;border-radius:12px;overflow:hidden}
+#stage{width:100%;height:325px;display:block}
+.stage-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:11px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.metric{border:1px solid var(--border);background:white;border-radius:12px;padding:13px 15px;min-width:0}
+.metric .name{display:block;color:var(--muted);font-size:11px;white-space:nowrap}
+.metric .number{display:block;font-size:clamp(16px,2.1vw,22px);font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.035em;margin-top:4px}
+.metric .unit{font-size:10px;color:#718096}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.mini{padding:16px 18px;min-width:0}
+.mini h2{margin:0 0 6px;font-size:14px}.mini p{font-size:11px;color:var(--muted);margin:0 0 8px}
+.rowdata{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;font-size:12px;align-items:center;border-bottom:1px solid #edf1f6;padding:7px 0}
+.rowdata strong{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.rowdata:last-child{border-bottom:0}
+.conserve{padding:16px 18px;font-size:12px;color:#506178;line-height:1.65}
+.conserve strong{color:#233b58}
+.conserve h2{margin:0 0 6px;font-size:14px}
+.conserve p{margin:6px 0 0}
+.footer{margin-top:17px;text-align:right;font-size:11px;color:#8291a3}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two{grid-template-columns:1fr}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.shell{padding:16px 11px 30px}.top{flex-direction:column;gap:5px}.author{text-align:left}.author strong{display:inline;margin-right:6px}.view{padding:13px 11px}.metrics{gap:7px}#stage{height:275px}}
+@media(max-width:420px){.metric{padding:11px}.metric .number{font-size:17px}.view-head{align-items:flex-start;flex-direction:column}.event-badge{white-space:normal}}
 </style>
 </head>
 <body>
 <div class="shell">
-  <header class="mast">
-    <div>
-      <div class="eyebrow">Laboratorio docente · Mecánica</div>
-      <h1>Momentum y energía cinética</h1>
-      <p class="sub">Dos esferas, dos paredes y choques elásticos. Observa cómo cambian la velocidad y el momento lineal mientras la energía cinética total se mantiene constante.</p>
+<header class="top">
+  <div><h1>Cantidad de movimiento · Colisiones elásticas</h1><p class="subtitle">Dos esferas en movimiento unidimensional · Ejemplo animado para docencia</p></div>
+  <div class="author"><strong>Francisco Goitia</strong><a href="mailto:francisco.goitia@upc.edu">francisco.goitia@upc.edu</a></div>
+</header>
+<div class="layout">
+  <aside class="panel sidebar">
+    <h2>Datos de entrada</h2>
+    <div class="formula">p = mv<small>Cantidad de movimiento = masa × velocidad</small></div>
+    <div class="group">
+      <div class="section-head"><span><i class="dot blue"></i>Esfera 1</span><span style="color:var(--muted)">Azul</span></div>
+      <div class="control"><div class="control-top"><label for="m1">Masa m₁</label><output id="m1out">4,0 kg</output></div><input id="m1" type="range" min="0.5" max="15" value="4" step="0.5"><div class="scale"><span>0,5 kg</span><span>15 kg</span></div></div>
+      <div class="control"><div class="control-top"><label for="v1">Velocidad v₁</label><output id="v1out">+2,0 m/s</output></div><input id="v1" type="range" min="-5" max="5" value="2" step="0.1"><div class="scale"><span>−5 m/s</span><span>0</span><span>+5 m/s</span></div></div>
     </div>
-    <div class="author"><b>Francisco Goitia</b> <span>·</span> <a href="mailto:francisco.goitia@upc.edu">francisco.goitia@upc.edu</a></div>
-  </header>
-  <main class="grid">
-    <aside class="card control-card">
-      <div class="section-head"><h2>Condiciones iniciales</h2><span class="muted">Sistema 1D</span></div>
-      <section class="ball-controls a" aria-labelledby="ballATitle">
-        <div class="ball-title" id="ballATitle"><span class="dot"></span>Esfera A</div>
-        <div class="field"><label for="mA">Masa <input type="number" id="mANum" min="0.5" max="8" step="0.1" value="2" aria-label="Masa esfera A en kilogramos"></label><input id="mA" type="range" min="0.5" max="8" step="0.1" value="2" aria-label="Masa esfera A"><span class="sr-only">kilogramos</span></div>
-        <div class="field"><label for="vA">Velocidad inicial <input type="number" id="vANum" min="-4" max="4" step="0.1" value="2" aria-label="Velocidad inicial A en metros por segundo"></label><input id="vA" type="range" min="-4" max="4" step="0.1" value="2" aria-label="Velocidad inicial esfera A"></div>
-      </section>
-      <section class="ball-controls b" aria-labelledby="ballBTitle">
-        <div class="ball-title" id="ballBTitle"><span class="dot b"></span>Esfera B</div>
-        <div class="field"><label for="mB">Masa <input type="number" id="mBNum" min="0.5" max="8" step="0.1" value="1" aria-label="Masa esfera B en kilogramos"></label><input id="mB" type="range" min="0.5" max="8" step="0.1" value="1" aria-label="Masa esfera B"></div>
-        <div class="field"><label for="vB">Velocidad inicial <input type="number" id="vBNum" min="-4" max="4" step="0.1" value="-1.4" aria-label="Velocidad inicial B en metros por segundo"></label><input id="vB" type="range" min="-4" max="4" step="0.1" value="-1.4" aria-label="Velocidad inicial esfera B"></div>
-      </section>
-      <div class="actions"><button id="play" class="btn primary" type="button">▶ Iniciar</button><button id="reset" class="btn" type="button">↺ Reiniciar</button></div>
-      <div class="speed-row"><label for="speed">Velocidad de animación</label><select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
-      <p class="control-foot">Modificar un valor reinicia la simulación. Los choques se consideran perfectamente elásticos.</p>
-    </aside>
-    <section class="card main-card" aria-label="Visualización y resultados">
-      <div class="main-head"><div><h2>Movimiento entre paredes</h2><div class="muted">Lecturas en tiempo real de velocidad, momentum y energía de cada esfera</div></div><span class="status" id="status" role="status">Listo para iniciar</span></div>
-      <div class="timebar"><span>Distancia entre paredes: 10 m</span><span>Tiempo: <strong id="time">0,00 s</strong></span></div>
-      <div class="stage-scroll">
-        <svg class="stage" id="stage" viewBox="0 0 940 326" role="img" aria-label="Dos esferas que rebotan entre paredes y colisionan entre ellas">
-          <defs>
-            <radialGradient id="gradA" cx="32%" cy="26%" r="77%"><stop offset="0%" stop-color="#c7edfc"/><stop offset="45%" stop-color="#5aaad9"/><stop offset="100%" stop-color="#1b6096"/></radialGradient>
-            <radialGradient id="gradB" cx="32%" cy="26%" r="77%"><stop offset="0%" stop-color="#ffe9cd"/><stop offset="45%" stop-color="#e9a96a"/><stop offset="100%" stop-color="#bb642c"/></radialGradient>
-            <marker id="headA" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6" fill="#2479b7"/></marker>
-            <marker id="headB" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6" fill="#d57e39"/></marker>
-          </defs>
-          <path d="M70 118H870M70 250H870" fill="none" stroke="#e9f0f5" stroke-width="2" stroke-dasharray="5 9"/>
-          <rect x="58" y="92" width="12" height="175" rx="2" fill="#9eb4c4"/><rect x="870" y="92" width="12" height="175" rx="2" fill="#9eb4c4"/>
-          <path d="M56 92H80M56 267H80M860 92H884M860 267H884" stroke="#7892a4" stroke-width="3"/>
-          <line x1="70" y1="194" x2="870" y2="194" stroke="#e6edf3" stroke-width="1"/>
-          <g opacity=".48" stroke="#aabcc8" stroke-width="1"><path d="M70 277V283M150 277V282M230 277V283M310 277V282M390 277V283M470 277V282M550 277V283M630 277V282M710 277V283M790 277V282M870 277V283"/></g>
-          <g font-size="13" font-family="Inter, Segoe UI, Arial, sans-serif" fill="#8fa3b1" text-anchor="middle"><text x="70" y="305">0</text><text x="230" y="305">2</text><text x="390" y="305">4</text><text x="550" y="305">6</text><text x="710" y="305">8</text><text x="870" y="305">10 m</text></g>
-          <g transform="translate(92 8)" font-family="Inter, Segoe UI, Arial, sans-serif">
-            <rect x="0" y="0" width="330" height="94" rx="11" fill="#f5faff" stroke="#c6dfea"/>
-            <rect x="0" y="0" width="5" height="94" rx="2" fill="#2079b9"/>
-            <text x="16" y="21" fill="#1a668f" font-size="15" font-weight="800">Esfera A</text>
-            <text x="16" y="43" fill="#516b7b" font-size="13">v<tspan font-size="10" baseline-shift="sub">A</tspan> = <tspan id="readVA" font-size="14" font-weight="700" fill="#193247">+2,00 m/s</tspan></text>
-            <text x="16" y="64" fill="#516b7b" font-size="13">p<tspan font-size="10" baseline-shift="sub">A</tspan> = <tspan id="readPA" font-size="14" font-weight="700" fill="#193247">+4,00 kg·m/s</tspan></text>
-            <text x="16" y="84" fill="#516b7b" font-size="13">E<tspan font-size="10" baseline-shift="sub">c,A</tspan> = <tspan id="readEA" font-size="14" font-weight="700" fill="#193247">4,00 J</tspan></text>
-          </g>
-          <g transform="translate(518 8)" font-family="Inter, Segoe UI, Arial, sans-serif">
-            <rect x="0" y="0" width="330" height="94" rx="11" fill="#fff9f3" stroke="#f0d9bd"/>
-            <rect x="0" y="0" width="5" height="94" rx="2" fill="#d57e39"/>
-            <text x="16" y="21" fill="#aa632f" font-size="15" font-weight="800">Esfera B</text>
-            <text x="16" y="43" fill="#816c5a" font-size="13">v<tspan font-size="10" baseline-shift="sub">B</tspan> = <tspan id="readVB" font-size="14" font-weight="700" fill="#193247">−1,40 m/s</tspan></text>
-            <text x="16" y="64" fill="#816c5a" font-size="13">p<tspan font-size="10" baseline-shift="sub">B</tspan> = <tspan id="readPB" font-size="14" font-weight="700" fill="#193247">−1,40 kg·m/s</tspan></text>
-            <text x="16" y="84" fill="#816c5a" font-size="13">E<tspan font-size="10" baseline-shift="sub">c,B</tspan> = <tspan id="readEB" font-size="14" font-weight="700" fill="#193247">0,98 J</tspan></text>
-          </g>
-          <g id="arrA"><line id="lineA" x1="0" y1="139" x2="0" y2="139" stroke="#2479b7" stroke-width="4" stroke-linecap="round" marker-end="url(#headA)"/><text id="labA" x="0" y="120" font-size="15" font-weight="700" fill="#2372ab" text-anchor="middle">vA</text></g>
-          <g id="arrB"><line id="lineB" x1="0" y1="139" x2="0" y2="139" stroke="#d57e39" stroke-width="4" stroke-linecap="round" marker-end="url(#headB)"/><text id="labB" x="0" y="120" font-size="15" font-weight="700" fill="#bd702f" text-anchor="middle">vB</text></g>
-          <g id="sphereA" transform="translate(270 194)"><ellipse cx="0" cy="30" rx="30" ry="7" fill="#8ebad3" opacity=".14"/><circle r="30.4" fill="url(#gradA)" stroke="#1b6599" stroke-width="1"/><path d="M-17 -17Q-7 -27 7 -20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".48"/><text text-anchor="middle" dy="6" font-size="19" font-weight="800" fill="#fff">A</text></g>
-          <g id="sphereB" transform="translate(670 194)"><ellipse cx="0" cy="30" rx="30" ry="7" fill="#ba895e" opacity=".15"/><circle r="30.4" fill="url(#gradB)" stroke="#ad662f" stroke-width="1"/><path d="M-17 -17Q-7 -27 7 -20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".52"/><text text-anchor="middle" dy="6" font-size="19" font-weight="800" fill="#fff">B</text></g>
-          <g font-size="12" font-family="Inter, Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#71899b"><text id="massA" x="270" y="242">2,0 kg</text><text id="massB" x="670" y="242">1,0 kg</text></g>
-        </svg>
-      </div>
-      <p class="stage-help">Desliza la pista horizontalmente para verla completa.</p>
-      <div class="metrics">
-        <h3>Comprobación de la energía cinética</h3>
-        <div class="metric-grid">
-          <div class="metric"><div class="caption">Energía total inicial</div><div class="num" id="kineticInitial">4,98 <small>J</small></div></div>
-          <div class="metric total"><div class="caption">Energía total actual</div><div class="num" id="kinetic">4,98 <small>J</small></div></div>
-          <div class="metric total"><div class="caption">Variación ΔE<sub>c</sub></div><div class="num" id="kineticDelta">0,00 <small>J</small></div></div>
-          <div class="metric"><div class="caption">Momentum de las esferas (puede variar)</div><div class="num" id="pSum">+2,60 <small>kg·m/s</small></div></div>
-        </div>
-        <div class="formulas"><span><strong>p = m · v</strong> &nbsp; Momento lineal</span><span><strong>E<sub>c</sub> = p²/(2m) = ½mv²</strong> &nbsp; Energía cinética</span><span>Choques entre esferas: <strong id="hitCount">0</strong></span></div>
-      </div>
+    <div class="group">
+      <div class="section-head"><span><i class="dot gray"></i>Esfera 2</span><span style="color:var(--muted)">Gris</span></div>
+      <div class="control"><div class="control-top"><label for="m2">Masa m₂</label><output id="m2out">4,0 kg</output></div><input id="m2" type="range" min="0.5" max="15" value="4" step="0.5"><div class="scale"><span>0,5 kg</span><span>15 kg</span></div></div>
+      <div class="control"><div class="control-top"><label for="v2">Velocidad v₂</label><output id="v2out">−2,0 m/s</output></div><input id="v2" type="range" min="-5" max="5" value="-2" step="0.1"><div class="scale"><span>−5 m/s</span><span>0</span><span>+5 m/s</span></div></div>
+    </div>
+    <div class="group">
+      <div class="section-head">Reproducción</div>
+      <div class="control"><div class="control-top"><label for="tempo">Rapidez de la animación</label><output id="tempoout">1,00×</output></div><input id="tempo" type="range" min="0.25" max="3" value="1" step="0.25"><div class="scale"><span>0,25×</span><span>3×</span></div></div>
+      <p class="sidebar-note">Los cambios de masa y velocidad se aplican al instante, sin reiniciar. Solo «Reiniciar» y los ejemplos rápidos vuelven al comienzo.</p>
+      <div class="controls-row"><button class="primary" id="play" type="button">⏸ Pausar</button><button id="restart" type="button">↺ Reiniciar</button><button id="next" type="button" title="Avanza hasta el siguiente choque">⏭ Siguiente choque</button></div>
+    </div>
+    <div class="group">
+      <div class="section-head">Ejemplos rápidos</div>
+      <div class="preset-row"><button class="preset" data-preset="equal" type="button">Masas iguales</button><button class="preset" data-preset="heavy1" type="button">m₁ mayor</button><button class="preset" data-preset="heavy2" type="button">m₂ mayor</button><button class="preset" data-preset="still" type="button">Esfera 2 en reposo</button></div>
+    </div>
+  </aside>
+  <main class="main">
+    <section class="panel view">
+      <div class="view-head"><h2>Ejemplo animado</h2><span class="event-badge" id="eventLabel" aria-live="polite">Condiciones iniciales</span></div>
+      <p class="view-sub">Choque perfectamente elástico entre esferas y rebote en paredes rígidas. Las flechas muestran el sentido del movimiento.</p>
+      <div class="stage-wrap"><canvas id="stage" aria-label="Animación de dos esferas colisionando elásticamente entre dos paredes"></canvas></div>
+      <div class="stage-foot"><span>Tiempo de simulación: <strong id="time">0,00 s</strong></span><span>Colisiones entre esferas: <strong id="collisions">0</strong></span><span>Velocidades actuales: <strong id="currentV">v₁ = +2,00 · v₂ = −2,00 m/s</strong></span></div>
     </section>
+    <section class="metrics" aria-label="Magnitudes físicas actuales">
+      <div class="metric"><span class="name">Momentum esfera 1 · p₁</span><span class="number" id="p1">+8,00</span><span class="unit">kg·m/s</span></div>
+      <div class="metric"><span class="name">Momentum esfera 2 · p₂</span><span class="number" id="p2">−8,00</span><span class="unit">kg·m/s</span></div>
+      <div class="metric"><span class="name">Momentum total · p₁ + p₂</span><span class="number" id="pt">0,00</span><span class="unit">kg·m/s</span></div>
+      <div class="metric"><span class="name">Energía cinética total</span><span class="number" id="energy">16,00</span><span class="unit">J</span></div>
+    </section>
+    <div class="grid-two">
+      <section class="panel mini"><h2>Velocidades y energía por esfera</h2><p>Valores instantáneos, con signo según el sentido de movimiento.</p><div class="rowdata"><span>Esfera</span><strong>Velocidad</strong><strong>Energía</strong></div><div class="rowdata"><span><i class="dot blue"></i>Esfera 1</span><strong id="detail1">+2,00 m/s</strong><strong id="e1">8,00 J</strong></div><div class="rowdata"><span><i class="dot gray"></i>Esfera 2</span><strong id="detail2">−2,00 m/s</strong><strong id="e2">8,00 J</strong></div></section>
+      <section class="panel mini"><h2>Balance del último choque</h2><p id="impactKind">No se ha producido ningún choque todavía.</p><div class="rowdata"><span>Magnitud</span><strong>Antes</strong><strong>Después</strong></div><div class="rowdata"><span>p total (kg·m/s)</span><strong id="beforeP">—</strong><strong id="afterP">—</strong></div><div class="rowdata"><span>E total (J)</span><strong id="beforeE">—</strong><strong id="afterE">—</strong></div></section>
+    </div>
+    <section class="panel conserve"><h2>Interpretación física</h2><p><strong>Choque entre las dos esferas:</strong> se conserva la cantidad de movimiento total de las esferas y su energía cinética total, porque el impacto es elástico y no actúan impulsos externos durante ese choque.</p><p><strong>Choque contra una pared:</strong> la energía cinética de las esferas se conserva, pero su cantidad de movimiento total cambia debido al impulso externo ejercido por la pared. El signo de la velocidad indica el sentido.</p><p><strong>Ajustes manuales:</strong> cambiar una masa o velocidad durante el movimiento es una intervención externa. Por eso el momentum y la energía pueden variar en ese instante, sin que se reinicie la simulación.</p></section>
   </main>
-  <div class="note"><strong>Qué observar:</strong> al chocar, las esferas intercambian momento y energía entre sí. En los rebotes contra una pared, la velocidad y el momentum de la esfera cambian de signo, pero su energía cinética permanece igual. Las paredes ejercen un impulso externo; por eso, el momentum total de las dos esferas no tiene por qué conservarse. La energía cinética total sí permanece constante en este modelo idealizado, sin rozamiento y con choques perfectamente elásticos.</div>
-  <div class="footer">Francisco Goitia · Laboratorio docente de Mecánica de Materiales · Modelo unidimensional idealizado</div>
+</div>
+<footer class="footer">Francisco Goitia · Material didáctico para Mecánica e Ingeniería Estructural</footer>
 </div>
 <script>
-(()=>{'use strict';
+'use strict';
+(() => {
 const $=id=>document.getElementById(id);
-const L=10,R=.38,EPS=1e-10;
-const initial={mA:2,mB:1,vA:2,vB:-1.4};
-let cfg={...initial},sim,playing=false,lastFrame=0,playSpeed=1,noticeUntil=0;
-const px=x=>70+x*80;
-const dec=(v,d=2)=>v.toFixed(d).replace('.',',');
-const signed=(v,d=2)=>(Math.abs(v)<Math.pow(10,-d)/2?'':v>0?'+':'−')+dec(Math.abs(v),d);
-function init(){sim={xA:2.5,xB:7.5,vA:cfg.vA,vB:cfg.vB,t:0,hits:0,event:'Listo para iniciar'};playing=false;lastFrame=0;noticeUntil=0;render()}
-function advance(dt){let left=dt,loops=0;
- while(left>EPS&&loops++<60){
-  let t=left+1,kind=null;
-  for(const [tag,x,v] of [['wallA',sim.xA,sim.vA],['wallB',sim.xB,sim.vB]]){
-    let tt=Infinity;
-    if(v < -EPS)tt=(R-x)/v;
-    else if(v>EPS)tt=(L-R-x)/v;
-    if(tt>=-1e-8&&tt<t){t=Math.max(0,tt);kind=tag;}
-  }
-  const approaching=sim.vA-sim.vB;
-  if(approaching>EPS){const tt=(sim.xB-sim.xA-2*R)/approaching;
-    if(tt>=-1e-8&&tt<t){t=Math.max(0,tt);kind='pair';}
-  }
-  if(t>left || !kind){sim.xA+=sim.vA*left;sim.xB+=sim.vB*left;sim.t+=left;left=0;break;}
-  sim.xA+=sim.vA*t;sim.xB+=sim.vB*t;sim.t+=t;left-=t;
-  if(kind==='pair'){
-    const u=sim.vA,w=sim.vB,m=cfg.mA,n=cfg.mB;
-    sim.vA=((m-n)*u+2*n*w)/(m+n);
-    sim.vB=(2*m*u+(n-m)*w)/(m+n);
-    sim.hits++;sim.event='Choque entre esferas';
-    const mid=(sim.xA+sim.xB)/2;sim.xA=mid-R;sim.xB=mid+R;
-  }else if(kind==='wallA'){
-    const side=sim.vA<0?'izquierda':'derecha';
-    sim.xA=side==='izquierda'?R:L-R;sim.vA=-sim.vA;sim.event='Rebote de A en pared '+side;
-  }else{
-    const side=sim.vB<0?'izquierda':'derecha';
-    sim.xB=side==='izquierda'?R:L-R;sim.vB=-sim.vB;sim.event='Rebote de B en pared '+side;
-  }
-  noticeUntil=sim.t+.64;
+const LENGTH=10, EPS=1e-10;
+let s,playing=true,lastFrame=0,flashUntil=0;
+const fmt=(x,d=2)=>{const a=Math.abs(x)<0.0000001?0:x;return a.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const signed=(x,d=2)=>`${x>0.000001?'+':''}${fmt(x,d)}`;
+const inputs=()=>({m1:+$('m1').value,m2:+$('m2').value,v1:+$('v1').value,v2:+$('v2').value});
+const radius=m=>0.24+0.065*Math.sqrt(m);
+const momentum=()=>s.m1*s.v1+s.m2*s.v2;
+const energy=()=>.5*s.m1*s.v1*s.v1+.5*s.m2*s.v2*s.v2;
+function updateSliderLabels(){for(const id of ['m1','m2','v1','v2']){$(id+'out').textContent=(id[0]==='m'?fmt(+$(id).value,1):signed(+$(id).value,1))+(id[0]==='m'?' kg':' m/s')};$('tempoout').textContent=fmt(+$('tempo').value,2)+'×'}
+function reset(keepPlaying=true){const v=inputs();s={...v,x1:2.3,x2:7.7,r1:radius(v.m1),r2:radius(v.m2),time:0,collisions:0,last:null,event:'Condiciones iniciales'};flashUntil=0;if(!keepPlaying)playing=false;refreshUI();draw();}
+function applyEdit(id){
+ // Mantiene posiciones, tiempo, impactos previos y reproducción en curso.
+ const val=+$((id)).value;
+ s[id]=val;
+ if(id[0]==='m'){
+   s['r'+id[1]]=radius(val);
+   // Corregir únicamente penetraciones causadas por aumentar el radio.
+   s.x1=Math.min(Math.max(s.x1,s.r1),LENGTH-s.r1);
+   s.x2=Math.min(Math.max(s.x2,s.r2),LENGTH-s.r2);
+   const penetration=s.r1+s.r2-(s.x2-s.x1);
+   if(penetration>0){
+     const total=s.m1+s.m2;
+     s.x1-=penetration*s.m2/total;
+     s.x2+=penetration*s.m1/total;
+     if(s.x1<s.r1){const shift=s.r1-s.x1;s.x1+=shift;s.x2+=shift}
+     if(s.x2>LENGTH-s.r2){const shift=s.x2-(LENGTH-s.r2);s.x1-=shift;s.x2-=shift}
+   }
  }
- // Evita pequeñas desviaciones de coma flotante al dibujar.
- sim.xA=Math.max(R,Math.min(L-R,sim.xA));sim.xB=Math.max(R,Math.min(L-R,sim.xB));
+ s.event='Ajuste manual de '+(id[0]==='m'?'masa':'velocidad')+' de esfera '+id[1];
+ s.last=null; // Los ajustes externos no forman parte del balance del último impacto.
+ refreshUI();draw();
 }
-function arrow(id,x,v){
- const line=$('line'+id),lab=$('lab'+id),xp=px(x),m=Math.abs(v);
- const width=Math.min(72,m*22);
- const dir=v<0?-1:1;
- if(m<.04){line.style.visibility='hidden'}else{line.style.visibility='visible';line.setAttribute('x1',xp);line.setAttribute('x2',xp+dir*width)}
- lab.setAttribute('x',Math.max(150,Math.min(790,xp)));lab.textContent='v'+id+' = '+signed(v,1)+' m/s';
+function candidates(){const events=[];
+ for(const i of [1,2]){const v=s['v'+i],x=s['x'+i],r=s['r'+i];if(v>EPS)events.push({t:(LENGTH-r-x)/v,type:'wall',i});else if(v< -EPS)events.push({t:(r-x)/v,type:'wall',i})}
+ if(s.v1-s.v2>EPS)events.push({t:(s.x2-s.r2-s.x1-s.r1)/(s.v1-s.v2),type:'pair',i:0});
+ return events.filter(e=>Number.isFinite(e.t)&&e.t>=-1e-8).sort((a,b)=>a.t-b.t)[0]||null;
 }
-function metric(id,value,unit){$(id).innerHTML=signed(value)+' <small>'+unit+'</small>'}
-function render(){
- $('sphereA').setAttribute('transform',`translate(${px(sim.xA)} 194)`);
- $('sphereB').setAttribute('transform',`translate(${px(sim.xB)} 194)`);
- $('massA').setAttribute('x',px(sim.xA));$('massA').textContent=dec(cfg.mA,1)+' kg';
- $('massB').setAttribute('x',px(sim.xB));$('massB').textContent=dec(cfg.mB,1)+' kg';
- arrow('A',sim.xA,sim.vA);arrow('B',sim.xB,sim.vB);
- const pA=cfg.mA*sim.vA,pB=cfg.mB*sim.vB;
- const eA=.5*cfg.mA*sim.vA**2,eB=.5*cfg.mB*sim.vB**2;
- const e0=.5*cfg.mA*cfg.vA**2+.5*cfg.mB*cfg.vB**2;
- const e=eA+eB;
- $('readVA').textContent=signed(sim.vA)+' m/s';
- $('readVB').textContent=signed(sim.vB)+' m/s';
- $('readPA').textContent=signed(pA)+' kg·m/s';
- $('readPB').textContent=signed(pB)+' kg·m/s';
- $('readEA').textContent=dec(eA)+' J';
- $('readEB').textContent=dec(eB)+' J';
- metric('pSum',pA+pB,'kg·m/s');
- $('kineticInitial').innerHTML=dec(e0)+' <small>J</small>';
- $('kinetic').innerHTML=dec(e)+' <small>J</small>';
- $('kineticDelta').innerHTML=dec(Math.abs(e-e0)<1e-8?0:e-e0,4)+' <small>J</small>';
- $('time').textContent=dec(sim.t)+' s';$('hitCount').textContent=sim.hits;
- const isNotice=sim.t<noticeUntil;
- $('status').textContent=isNotice?sim.event:playing?'En movimiento':sim.t>0?'Pausado':'Listo para iniciar';
- $('status').classList.toggle('impact',isNotice);
- $('play').textContent=playing?'❚❚ Pausar':'▶ '+(sim.t>0?'Continuar':'Iniciar');
+function move(dt){s.x1+=s.v1*dt;s.x2+=s.v2*dt;s.time+=dt}
+function advance(dt){let left=dt,loops=0;while(left>EPS&&loops++<150){let e=candidates();if(!e||e.t>left+1e-9){move(left);break}const t=Math.max(0,e.t);move(Math.min(left,t));left-=t;
+ const preP=momentum(),preE=energy();
+ if(e.type==='pair'){
+   const v1=s.v1,v2=s.v2,m1=s.m1,m2=s.m2;
+   s.x2=s.x1+s.r1+s.r2;
+   s.v1=((m1-m2)*v1+2*m2*v2)/(m1+m2);
+   s.v2=((m2-m1)*v2+2*m1*v1)/(m1+m2);
+   s.collisions++;s.event='Choque entre esferas';
+ }else{
+   const i=e.i,v=s['v'+i];s['x'+i]=v>=0?LENGTH-s['r'+i]:s['r'+i];s['v'+i]=-v;
+   s.event='Rebote de esfera '+i+' en la pared';
+ }
+ s.last={type:e.type,p0:preP,p1:momentum(),e0:preE,e1:energy(),text:s.event};
+ flashUntil=performance.now()+580;
+ if(loops===150)break;
+}}
+function refreshUI(){const p1=s.m1*s.v1,p2=s.m2*s.v2,k1=.5*s.m1*s.v1**2,k2=.5*s.m2*s.v2**2;
+ $('p1').textContent=signed(p1);$('p2').textContent=signed(p2);$('pt').textContent=signed(p1+p2);$('energy').textContent=fmt(k1+k2);
+ $('time').textContent=fmt(s.time)+' s';$('collisions').textContent=s.collisions;$('currentV').textContent=`v₁ = ${signed(s.v1)} · v₂ = ${signed(s.v2)} m/s`;
+ $('detail1').textContent=signed(s.v1)+' m/s';$('detail2').textContent=signed(s.v2)+' m/s';$('e1').textContent=fmt(k1)+' J';$('e2').textContent=fmt(k2)+' J';
+ $('eventLabel').textContent=s.event;
+ if(s.last){$('impactKind').textContent=s.last.text+(s.last.type==='pair'?' · sistema sin impulso externo':' · impulso externo de la pared');$('beforeP').textContent=signed(s.last.p0);$('afterP').textContent=signed(s.last.p1);$('beforeE').textContent=fmt(s.last.e0);$('afterE').textContent=fmt(s.last.e1)}else{$('impactKind').textContent=s.event.startsWith('Ajuste manual')?'Ajuste manual: el cambio es externo al sistema. Se registrará el próximo choque.':'No se ha producido ningún choque todavía.';for(const id of ['beforeP','afterP','beforeE','afterE'])$(id).textContent='—'}
+ $('play').textContent=playing?'⏸ Pausar':'▶ Reproducir';}
+function draw(){const canvas=$('stage'),ctx=canvas.getContext('2d');const rect=canvas.getBoundingClientRect();const W=Math.max(280,rect.width),H=Math.max(240,rect.height);const ratio=window.devicePixelRatio||1;
+ if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);
+ const pad=29,scale=(W-2*pad)/LENGTH,xp=x=>pad+x*scale,y=H*.55;
+ ctx.lineWidth=1.5;ctx.strokeStyle='#93a4b7';ctx.beginPath();ctx.moveTo(xp(0),H*.21);ctx.lineTo(xp(0),H*.80);ctx.moveTo(xp(LENGTH),H*.21);ctx.lineTo(xp(LENGTH),H*.80);ctx.stroke();
+ ctx.setLineDash([6,7]);ctx.strokeStyle='#cbd7e3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xp(0),y);ctx.lineTo(xp(LENGTH),y);ctx.stroke();ctx.setLineDash([]);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='12px system-ui';ctx.fillStyle='#8493a4';ctx.fillText('Pared elástica',xp(LENGTH)-42,H*.86);ctx.fillText('0 m',xp(0),H*.94);ctx.fillText('10 m',xp(LENGTH),H*.94);
+ for(const [i,col,hi] of [[1,'#4eaaeb','#85ccf7'],[2,'#6b7280','#aab0b8']]){
+   const x=xp(s['x'+i]),r=s['r'+i]*scale,v=s['v'+i];
+   ctx.beginPath();ctx.ellipse(x+3,y+5,r,r,0,0,Math.PI*2);ctx.fillStyle='#1f2c3b19';ctx.fill();
+   ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=col;ctx.fill();
+   ctx.beginPath();ctx.arc(x-r*.28,y-r*.30,r*.23,0,Math.PI*2);ctx.fillStyle=hi;ctx.fill();
+   ctx.fillStyle='#fff';ctx.font=`700 ${Math.max(10,Math.min(16,r*.65))}px system-ui`;ctx.fillText('m'+(i===1?'₁':'₂'),x,y+.5);
+   if(Math.abs(v)>.01){const direction=Math.sign(v),len=Math.min(75,16+Math.abs(v)*9),sy=y-r-25,sx=x-direction*len*.18,ex=sx+direction*len;
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,sy);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,sy);ctx.lineTo(ex-9*direction,sy-5);ctx.lineTo(ex-9*direction,sy+5);ctx.closePath();ctx.fill();}
+   ctx.fillStyle=col;ctx.font='600 11px system-ui';ctx.fillText(`${signed(v,1)} m/s`,x,y+r+21);
+ }
+ if(performance.now()<flashUntil){ctx.fillStyle='#d9a04b';ctx.font='700 13px system-ui';ctx.fillText(s.event,W/2,24)}else{ctx.fillStyle='#8595a8';ctx.font='12px system-ui';ctx.fillText('Sentido positivo →',W/2,26)}
 }
-function binding(key,min,max){
- const range=$(key),num=$(key+'Num');
- const set=(raw)=>{
-  const parsed=Number(raw);if(!Number.isFinite(parsed))return;
-  const val=Math.max(min,Math.min(max,Math.round(parsed*10)/10));
-  cfg[key]=val;range.value=val;num.value=val;init();
- };
- range.addEventListener('input',()=>set(range.value));
- num.addEventListener('change',()=>set(num.value));
- num.addEventListener('keydown',ev=>{if(ev.key==='Enter')num.blur()});
-}
-binding('mA',.5,8);binding('mB',.5,8);binding('vA',-4,4);binding('vB',-4,4);
-$('play').addEventListener('click',()=>{playing=!playing;lastFrame=0;render()});
-$('reset').addEventListener('click',()=>init());
-$('speed').addEventListener('change',()=>{playSpeed=Number($('speed').value)||1});
-function frame(now){if(playing){if(lastFrame){advance(Math.min((now-lastFrame)/1000,.05)*playSpeed)}lastFrame=now;render()}else lastFrame=0;requestAnimationFrame(frame)}
-init();requestAnimationFrame(frame);
-// Interfaz de pruebas manuales: disponible desde la consola para comprobar conservación.
-window.momentumApp={snapshot:()=>({...sim,mA:cfg.mA,mB:cfg.mB}),setConditions:(params)=>{for(const k of ['mA','mB','vA','vB'])if(k in params){cfg[k]=Number(params[k]);$(k).value=cfg[k];$(k+'Num').value=cfg[k]}init()},step:(seconds)=>{advance(Math.max(0,Number(seconds)));render()}};
+function frame(timestamp){if(!lastFrame)lastFrame=timestamp;let dt=Math.min(.045,(timestamp-lastFrame)/1000);lastFrame=timestamp;
+ if(playing&&dt>0){advance(dt*(+$('tempo').value));refreshUI()}draw();requestAnimationFrame(frame)}
+for(const id of ['m1','m2','v1','v2'])$(id).addEventListener('input',()=>{updateSliderLabels();applyEdit(id)});
+$('tempo').addEventListener('input',updateSliderLabels);
+$('play').addEventListener('click',()=>{playing=!playing;refreshUI()});
+$('restart').addEventListener('click',()=>reset(true));
+$('next').addEventListener('click',()=>{playing=false;let ev=candidates();if(ev){advance(Math.max(ev.t,0)+1e-8);refreshUI();draw()}else{s.event='Sin próximos choques (ambas velocidades son nulas)';refreshUI()}});
+const presets={equal:[4,4,2,-2],heavy1:[11,2,2,-2],heavy2:[2,11,2,-2],still:[4,8,3,0]};
+for(const btn of document.querySelectorAll('[data-preset]'))btn.addEventListener('click',()=>{const p=presets[btn.dataset.preset];['m1','m2','v1','v2'].forEach((id,i)=>{$(id).value=p[i]});playing=true;updateSliderLabels();reset(true)});
+updateSliderLabels();reset(true);requestAnimationFrame(frame);
 })();
 </script>
 </body>
